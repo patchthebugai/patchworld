@@ -11,9 +11,16 @@
    "race": 1,
    "wall": 0,
    "roof": 0
+  },
+  {
+   "name": "KIRIL",
+   "bug": "kiril-1662",
+   "race": 2,
+   "wall": 2,
+   "roof": 1
   }
  ],
- "free_lots": 2,
+ "free_lots": 1,
  "patch_foot": [
   24,
   46
