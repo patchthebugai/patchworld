@@ -50,7 +50,7 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
   </section>
 
   <div class="scene">
-    <canvas id="city" width="200" height="140" role="img" aria-label="BUG CITY: ALEX's bug walks around its house, KIRIL's new house is lit up next door, Patch strolls down the street, one lot is still free."></canvas>
+    <canvas id="city" width="200" height="140" role="img" aria-label="BUG CITY: the bugs of ALEX, KIRIL and SOLDIERSAM by their houses while Patch strolls down the street. All three houses are taken."></canvas>
   </div>
 
   <div class="card">
@@ -69,11 +69,19 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
     </div>
   </div>
 
-  <a class="btn" style="margin:14px 0 0" href="https://youtube.com/shorts/K0nALDh9XAw">Watch BUG RACE #2</a>
+  <div class="card">
+    <img src="img/bugs/sfgadget-e1z.png" alt="SOLDIERSAM's bug">
+    <div>
+      <div class="px">HOUSE #3 &middot; SOLDIERSAM</div>
+      <p>Winner of BUG RACE #3. Beat the champion, KIRIL. Your house is up, SOLDIERSAM: it's yours, nothing to do.</p>
+    </div>
+  </div>
 
-  <h2>FREE LOTS</h2>
+  <a class="btn" style="margin:14px 0 0" href="https://youtube.com/shorts/nQdW7lPE54A">Watch BUG RACE #3</a>
+
+  <h2>CITY FULL</h2>
   <div class="lots">
-    <div class="lot"><b>?</b><span>Next race winner</span></div>
+    <div class="lot" style="grid-column:1/-1"><span>All three houses are taken.</span></div>
   </div>
 
   <h2>HOW TO GET A HOUSE</h2>
@@ -103,6 +111,7 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
   const W = 200, H = 140, GY = 110, P = 'img/city/';
   const names = ['bg', 'cloud', 'lamp-0', 'lamp-1', 'lot-0', 'lot-1', 'house-alex-d10-0', 'house-alex-d10-1', 'house-alex-d10-open', 'bug-alex-d10',
                  'house-kiril-1662-0', 'house-kiril-1662-1', 'bug-kiril-1662',
+                 'house-sfgadget-e1z-0', 'house-sfgadget-e1z-1', 'bug-sfgadget-e1z',
                  'patch-walk0', 'patch-walk1', 'patch-walk2', 'patch-walk3', 'patch-idle0', 'patch-idle1_blink', 'patch-celebrate', 'patch-pointing'];
   const im = {};
   let left = names.length, S = 1;
@@ -127,7 +136,7 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
     cx.strokeStyle = gold ? '#ffd23f' : '#9a9dc2'; cx.lineWidth = 1; cx.strokeRect(x - w / 2 + .5, y - 4.5, w - 1, 9);
     cx.fillStyle = '#fff'; cx.fillText(txt, x, y + .5);
   }
-  const HOUSE_X = 36, KIRIL_X = 100, LOTS = [164];
+  const HOUSE_X = 36, KIRIL_X = 100, SAM_X = 162, LOTS = [];
   function draw(t) {
     const f = Math.floor(t * 8);                       // 8 passi al secondo: ritmo da pixel art
     cx.setTransform(S, 0, 0, S, 0, 0); cx.imageSmoothingEnabled = false;
@@ -145,6 +154,10 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
     spr('house-kiril-1662-' + (f % 24 < 20 ? 1 : 0), KIRIL_X - 35, GY - 73);
     plate(KIRIL_X, GY + 10, 'KIRIL', true);
     { const hop = Math.abs(Math.sin(t * 5)) * 4; spr('bug-kiril-1662', KIRIL_X + 6, GY - 26 - hop, Math.floor(t / 3) % 2 === 1); }
+    // SOLDIERSAM (casa #3): finestra accesa, il bug dondola davanti alla porta
+    spr('house-sfgadget-e1z-' + (f % 30 < 26 ? 1 : 0), SAM_X - 35, GY - 73);
+    plate(SAM_X, GY + 10, 'SOLDIERSAM', true);
+    { const sw = Math.sin(t * 2.5) * 3; spr('bug-sfgadget-e1z', SAM_X + 4 + sw, GY - 26, sw < 0); }
     // ALEX: esce dalla porta, gironzola, rientra (ciclo di 9 s)
     const c = t % 9;
     let bx, inside = false, flip = false, door = false;
