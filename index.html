@@ -52,7 +52,7 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
 
   <div class="scene">
     <p class="street">1ST STREET</p>
-    <canvas id="city" width="200" height="140" role="img" aria-label="BUG CITY, 1st Street: the bugs of ALEX, KIRIL and SOLDIERSAM by their houses while Patch strolls by."></canvas>
+    <canvas id="city" width="200" height="140" role="img" aria-label="BUG CITY, 1st Street: the bugs of ALEX, KIRIL and SOLDIERSAM by their houses while Patch strolls by. KIRIL's house has two floors."></canvas>
     <p class="street">2ND STREET</p>
     <canvas id="city2" width="200" height="140" role="img" aria-label="BUG CITY, 2nd Street: three empty lots, each with a dashed house outline, a blinking question mark and a sign saying YOURS?"></canvas>
   </div>
@@ -69,7 +69,7 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
     <img src="img/bugs/kiril-1662.png" alt="KIRIL's bug">
     <div>
       <div class="px">HOUSE #2 &middot; KIRIL</div>
-      <p>Winner of BUG RACE #2. New house, KIRIL, lights already on. It's yours, nothing to do.</p>
+      <p>Winner of BUG RACE #2 and #4. Two floors now, KIRIL, lights on. It's yours, nothing to do.</p>
     </div>
   </div>
 
@@ -77,11 +77,11 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
     <img src="img/bugs/sfgadget-e1z.png" alt="SOLDIERSAM's bug">
     <div>
       <div class="px">HOUSE #3 &middot; SOLDIERSAM</div>
-      <p>Winner of BUG RACE #3. Beat the champion, KIRIL. Your house is up, SOLDIERSAM: it's yours, nothing to do.</p>
+      <p>Winner of BUG RACE #3. Your house is up, SOLDIERSAM: it's yours, nothing to do.</p>
     </div>
   </div>
 
-  <a class="btn" style="margin:14px 0 0" href="https://youtube.com/shorts/nQdW7lPE54A">Watch BUG RACE #3</a>
+  <a class="btn" style="margin:14px 0 0" href="https://youtube.com/shorts/ydSKqk1aimI">Watch BUG RACE #4</a>
 
   <h2>EMPTY LOTS</h2>
   <div class="lots">
@@ -121,7 +121,7 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
                  'patch-walk0', 'patch-walk1', 'patch-walk2', 'patch-walk3', 'patch-idle0', 'patch-idle1_blink', 'patch-celebrate', 'patch-pointing'];
   const im = {};
   let left = names.length, S = 1;
-  names.forEach(n => { const i = new Image(); i.onload = i.onerror = () => { if (--left === 0) start(); }; i.src = P + n + '.png'; im[n] = i; });
+  names.forEach(n => { const i = new Image(); i.onload = i.onerror = () => { if (--left === 0) start(); }; i.src = P + n + '.png?v=4'; im[n] = i; });
 
   function size() {
     const r = window.devicePixelRatio || 1;
@@ -174,8 +174,8 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
     spr('bg', 0, 0);
     spr('cloud', ((t * 3) % 250) - 40, 10); spr('cloud', ((t * 2 + 130) % 250) - 40, 26);
     [68, 132].forEach((x, k) => { const on = (Math.floor(t * 1.5) + k) % 2 === 0; spr(on ? 'lamp-1' : 'lamp-0', x, GY - 30); });
-    // KIRIL (casa #2): finestra accesa che ogni tanto lampeggia, il bug saltella davanti alla porta
-    spr('house-kiril-1662-' + (f % 24 < 20 ? 1 : 0), KIRIL_X - 35, GY - 73);
+    // KIRIL (casa #2, due piani dalla gara #4: 30 px in piu'): finestra accesa che ogni tanto lampeggia, il bug saltella davanti alla porta
+    spr('house-kiril-1662-' + (f % 24 < 20 ? 1 : 0), KIRIL_X - 35, GY - 73 - 30);
     plate(KIRIL_X, GY + 10, 'KIRIL', true);
     { const hop = Math.abs(Math.sin(t * 5)) * 4; spr('bug-kiril-1662', KIRIL_X + 6, GY - 26 - hop, Math.floor(t / 3) % 2 === 1); }
     // SOLDIERSAM (casa #3): finestra accesa, il bug dondola davanti alla porta

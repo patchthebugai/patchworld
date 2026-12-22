@@ -17,7 +17,8 @@
    "bug": "kiril-1662",
    "race": 2,
    "wall": 2,
-   "roof": 1
+   "roof": 1,
+   "floors": 2
   },
   {
    "name": "SOLDIERSAM",
