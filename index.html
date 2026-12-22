@@ -21,6 +21,7 @@ p{margin:0 0 10px}
 .sub{font-family:system-ui,sans-serif;font-size:16px;margin:0 0 14px}
 .scene{position:relative;border:3px solid #2b1830;border-radius:12px;overflow:hidden;background:var(--sky);box-shadow:0 0 0 2px var(--line)}
 .scene canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+.street{margin:0;background:#2b1830;color:#fff;font-family:'Press Start 2P',monospace;font-size:10px;line-height:24px;text-align:center}
 .card{display:flex;gap:14px;align-items:center;background:var(--panel);border:2px solid var(--gold);border-radius:14px;padding:14px;margin-top:16px}
 .card img{width:72px;height:72px;image-rendering:pixelated;flex:none}
 .card .px{font-size:12px;color:var(--gold);margin-bottom:6px}
@@ -50,7 +51,10 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
   </section>
 
   <div class="scene">
-    <canvas id="city" width="200" height="140" role="img" aria-label="BUG CITY: the bugs of ALEX, KIRIL and SOLDIERSAM by their houses while Patch strolls down the street. All three houses are taken."></canvas>
+    <p class="street">1ST STREET</p>
+    <canvas id="city" width="200" height="140" role="img" aria-label="BUG CITY, 1st Street: the bugs of ALEX, KIRIL and SOLDIERSAM by their houses while Patch strolls by."></canvas>
+    <p class="street">2ND STREET</p>
+    <canvas id="city2" width="200" height="140" role="img" aria-label="BUG CITY, 2nd Street: three empty lots, each with a dashed house outline, a blinking question mark and a sign saying YOURS?"></canvas>
   </div>
 
   <div class="card">
@@ -79,9 +83,9 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
 
   <a class="btn" style="margin:14px 0 0" href="https://youtube.com/shorts/nQdW7lPE54A">Watch BUG RACE #3</a>
 
-  <h2>CITY FULL</h2>
+  <h2>EMPTY LOTS</h2>
   <div class="lots">
-    <div class="lot" style="grid-column:1/-1"><span>All three houses are taken.</span></div>
+    <div class="lot" style="grid-column:1/-1"><b>3</b><span>Win a BUG RACE to get a house.</span></div>
   </div>
 
   <h2>HOW TO GET A HOUSE</h2>
@@ -107,7 +111,9 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
 </main>
 <script>
 (() => {
-  const cv = document.getElementById('city'), cx = cv.getContext('2d');
+  const cv = document.getElementById('city'), cv2 = document.getElementById('city2');
+  let cx = cv.getContext('2d');
+  const cx1 = cx, cx2 = cv2.getContext('2d');
   const W = 200, H = 140, GY = 110, P = 'img/city/';
   const names = ['bg', 'cloud', 'lamp-0', 'lamp-1', 'lot-0', 'lot-1', 'house-alex-d10-0', 'house-alex-d10-1', 'house-alex-d10-open', 'bug-alex-d10',
                  'house-kiril-1662-0', 'house-kiril-1662-1', 'bug-kiril-1662',
@@ -120,7 +126,7 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
   function size() {
     const r = window.devicePixelRatio || 1;
     S = Math.max(1, Math.round(cv.clientWidth * r / W));
-    cv.width = W * S; cv.height = H * S;
+    cv.width = cv2.width = W * S; cv.height = cv2.height = H * S;
   }
   function spr(n, x, y, flip, sx = 1, sy = 1) {
     const i = im[n]; if (!i || !i.width) return;
@@ -136,20 +142,38 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
     cx.strokeStyle = gold ? '#ffd23f' : '#9a9dc2'; cx.lineWidth = 1; cx.strokeRect(x - w / 2 + .5, y - 4.5, w - 1, 9);
     cx.fillStyle = '#fff'; cx.fillText(txt, x, y + .5);
   }
-  const HOUSE_X = 36, KIRIL_X = 100, SAM_X = 162, LOTS = [];
+  const HOUSE_X = 36, KIRIL_X = 100, SAM_X = 162;
+  // 2a strada: lotti liberi e case nuove. Casa nuova: togliere la x da LOTS, aggiungere {x, bug, name} a HOUSES2 e le immagini a names.
+  const LOTS = [36, 100, 164], HOUSES2 = [];
   function draw(t) {
-    const f = Math.floor(t * 8);                       // 8 passi al secondo: ritmo da pixel art
+    cx = cx1; street1(t);
+    cx = cx2; street2(t);
+  }
+  function street2(t) {
+    const f = Math.floor(t * 8);
     cx.setTransform(S, 0, 0, S, 0, 0); cx.imageSmoothingEnabled = false;
     spr('bg', 0, 0);
-    spr('cloud', ((t * 3) % 250) - 40, 10); spr('cloud', ((t * 2 + 130) % 250) - 40, 26);
-    [68, 132].forEach((x, k) => { const on = (Math.floor(t * 1.5) + k) % 2 === 0; spr(on ? 'lamp-1' : 'lamp-0', x, GY - 30); });
+    spr('cloud', ((t * 2 + 60) % 250) - 40, 14); spr('cloud', ((t * 3 + 190) % 250) - 40, 28);
+    [68, 132].forEach((x, k) => { const on = (Math.floor(t * 1.5) + k) % 2 === 1; spr(on ? 'lamp-1' : 'lamp-0', x, GY - 30); });
     LOTS.forEach(x => {
       spr('lot-' + (Math.floor(t * 3) % 2), x - 35, GY - 73);
       cx.font = '12px "Press Start 2P", monospace'; cx.textAlign = 'center'; cx.textBaseline = 'middle';
       cx.fillStyle = '#2b1830'; cx.fillText('?', x + 1, GY - 25 + (Math.floor(t * 3) % 2 ? -1 : 0) + 1);
       cx.fillStyle = '#fff'; cx.fillText('?', x, GY - 25 + (Math.floor(t * 3) % 2 ? -1 : 0));
-      plate(x, GY + 10, 'FREE', false);
+      plate(x, GY + 10, 'YOURS?', false);
     });
+    HOUSES2.forEach((h, k) => {                        // finestra accesa, il bug saltella davanti alla porta
+      spr('house-' + h.bug + '-' + ((f + k * 7) % 24 < 20 ? 1 : 0), h.x - 35, GY - 73);
+      plate(h.x, GY + 10, h.name, true);
+      spr('bug-' + h.bug, h.x + 6, GY - 26 - Math.abs(Math.sin(t * 5 + k)) * 4, Math.floor(t / 3 + k) % 2 === 1);
+    });
+  }
+  function street1(t) {
+    const f = Math.floor(t * 8);                       // 8 passi al secondo: ritmo da pixel art
+    cx.setTransform(S, 0, 0, S, 0, 0); cx.imageSmoothingEnabled = false;
+    spr('bg', 0, 0);
+    spr('cloud', ((t * 3) % 250) - 40, 10); spr('cloud', ((t * 2 + 130) % 250) - 40, 26);
+    [68, 132].forEach((x, k) => { const on = (Math.floor(t * 1.5) + k) % 2 === 0; spr(on ? 'lamp-1' : 'lamp-0', x, GY - 30); });
     // KIRIL (casa #2): finestra accesa che ogni tanto lampeggia, il bug saltella davanti alla porta
     spr('house-kiril-1662-' + (f % 24 < 20 ? 1 : 0), KIRIL_X - 35, GY - 73);
     plate(KIRIL_X, GY + 10, 'KIRIL', true);
@@ -195,7 +219,7 @@ footer{margin-top:34px;text-align:center;font-family:system-ui,sans-serif;font-s
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (still) { draw(2.5); addEventListener('resize', () => draw(2.5)); return; }
     let vis = true, last = 0, t0 = performance.now();
-    new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) requestAnimationFrame(loop); }).observe(cv);
+    new IntersectionObserver(e => { const was = vis; vis = e[e.length - 1].isIntersecting; if (vis && !was) requestAnimationFrame(loop); }).observe(cv.parentElement);
     function loop(now) {
       if (!vis || document.hidden) return;
       if (now - last > 1000 / 24) { last = now; draw((now - t0) / 1000); }
